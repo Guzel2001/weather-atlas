@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Weather Atlas</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <div class="brand">
+          <span class="brand-mark">WA</span>
+          <div>
+            <p class="brand-title">Weather Atlas</p>
+            <p class="brand-subtitle">Live conditions, grounded and simple</p>
+          </div>
+        </div>
+        <div class="timestamp" id="timestamp">--</div>
+      </header>
+
+      <main class="main">
+        <section class="panel panel-locations">
+          <h2>Locations</h2>
+          <label class="field">
+            <span>Saved places</span>
+            <select id="locationSelect" aria-label="Saved locations"></select>
+          </label>
+          <form id="addLocationForm" class="add-form">
+            <label class="field">
+              <span>Add a city</span>
+              <input id="locationInput" type="text" placeholder="Search city" autocomplete="off" />
+            </label>
+            <button id="addLocationButton" type="submit">Add location</button>
+          </form>
+          <p id="locationMessage" class="helper"></p>
+        </section>
+
+        <section class="panel panel-weather">
+          <div class="weather-header">
+            <div>
+              <p class="weather-title">Current Weather</p>
+              <p class="weather-location" id="weatherLocation">--</p>
+            </div>
+            <div class="status-pill" id="statusPill">Idle</div>
+          </div>
+          <div class="weather-body">
+            <div class="temp" id="temperature">--</div>
+            <div class="details">
+              <div>
+                <p class="detail-label">Condition</p>
+                <p class="detail-value" id="condition">--</p>
+              </div>
+              <div>
+                <p class="detail-label">Humidity</p>
+                <p class="detail-value" id="humidity">--</p>
+              </div>
+              <div>
+                <p class="detail-label">Wind</p>
+                <p class="detail-value" id="wind">--</p>
+              </div>
+            </div>
+          </div>
+          <div class="weather-footer">
+            <p id="errorMessage" class="error"></p>
+            <p class="note">Data from Open-Meteo (no API key required).</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
